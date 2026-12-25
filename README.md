@@ -1,5 +1,29 @@
 # Solum（息壤）
 
+**A local-first personal agent for turning everyday inputs into reminders, schedules, memories and personal records, with user-controlled actions.**
+
+Solum keeps its personal data in a local SQLite database. Optional cloud AI can reason over selected context; local rules remain available when the network fails. Sync and backup payloads use end-to-end encryption. Destructive actions require explicit confirmation through Guard.
+
+- **Capture → review → save:** turn a conversation or shared input into a structured event, reminder, memory or activity record.
+- **Keep control:** inspect the source and preview of changes, search local records, and confirm sensitive actions before execution.
+- **Work offline:** separate guest and account profiles; optional cloud services do not block local ingestion and reminders.
+- **Build across platforms:** this repository contains the Rust core, Tauri desktop/Android app, platform bridges and sync server.
+
+[Source ZIP](https://github.com/xiaoran7/solum/archive/refs/heads/main.zip) · [Releases](https://github.com/xiaoran7/solum/releases) (when installers are published) · [Architecture](docs/ARCHITECTURE.md) · [Privacy](docs/PRIVACY.md) · [Current validation status](docs/TODO.md)
+
+## Run from source / 从源码运行
+
+Clone this repository or extract the source ZIP. For local development, install stable Rust and the platform prerequisites for Tauri 2 (including WebView2 on Windows). From the repository root:
+
+```bash
+cargo run -p solum-app
+cargo run -p solum-cli -- --help
+```
+
+The first command starts the desktop development app; the second lists the headless CLI commands. Android release checks and device-specific requirements are documented in [Android Release QA](docs/ANDROID-RELEASE-QA.md). Desktop screenshots below show actual app screens; they do not establish current Android or cloud deployment readiness.
+
+## 项目简介
+
 Local-first Personal Agent：把输入、日程、提醒、记忆、行为日志和建议保存在本机 SQLite，云端只承担账号、端到端加密同步、福利告警和经鉴权的可选 AI。版本以根 `Cargo.toml` 和 `crates/solum-app/tauri.conf.json` 为准。
 
 本目录是 Android/桌面、共享 Rust core 与服务端的主仓。HarmonyOS 位于独立 Git 仓 `../harmony`，父目录 `Project/solum` 不是仓库；两仓必须分别检查、测试、提交和推送。
