@@ -2,11 +2,30 @@
 
 ## [Unreleased]
 
+- 升级 Rust `cookie` 依赖 `0.18.1 -> 0.18.4`（Dependabot `#1`）。
+- 将根目录旧 `CHANGELOG.md` 中的 `[0.2.22]` 记录无损归并至 `docs/CHANGELOG.md` 并将根目录 `CHANGELOG.md` 改为指向索引，消除双份分叉。
+
 - GitHub Actions 依赖固定到完整提交 SHA，保留版本注释，便于核对更新。
 
 - 将 README 的提醒截图裁切到示例对话区域，移除侧边栏里的其他提醒。
 
 - README 新增 Windows 桌面版实拍，展示从对话创建到点提醒，以及删除记忆前的人工确认。
+
+## [0.2.22] - 2026-10-17
+
+### Fixed
+- **ci**: Fixed GitHub Actions workflow failures:
+  - Added `npm ci --ignore-scripts` to `web-and-cloud` job before running tests so `pg` dependency is properly installed.
+  - Set `working-directory: .` for cargo metadata and settings generator steps in `android-manifest` job to resolve root scripts correctly.
+  - Granted executable mode (`100755`) and added `chmod +x` to `crates/solum-app/gen/android/gradlew`.
+  - Updated `scripts/gen-android-ci-settings.mjs` to also generate `app/tauri.build.gradle.kts` required by gradle build.
+  - Specified `:app:processUniversalDebugMainManifest` for the ABI-flavored debug manifest merge task.
+  - Updated `android-manifest` check to inspect plain-text XML merged manifest with `grep` instead of invoking `aapt2` on plain XML file.
+  - Added `01-schema.sql` provisioning in `web-and-cloud` job to materialize tables and role grants in test database.
+  - Enabled `--test-reporter=tap` via `NODE_OPTIONS` and synchronized `postgres-integration.test.js` role table grants with `01-schema.sql`.
+- **formatting**: Applied `cargo fmt` to `crates/solum-core/src/classify.rs` and `model.rs` to satisfy rust quality gate.
+- **app**: Updated Android private storage path detection and clean app restart handling.
+- **server**: Normalized captcha whitespace handling and added flexible SMTP configuration fallbacks.
 
 ## 2026-09-27 — solum-cloud 0.8.2 上线：日/周额度真正生效，并补三处缺失授权
 
